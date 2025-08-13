@@ -3,12 +3,13 @@ pragma solidity ^0.8.13;
 
 contract SimpleBank {
     mapping(address => uint256) private balances;
+
     event Deposit(address indexed user, uint256 amount);
     event Withdraw(address indexed user, uint256 amount);
 
     function deposit() external payable {
         require(msg.value > 0, "no value");
-        balances[msg.sender] += msg.value;   // Effects
+        balances[msg.sender] += msg.value; // Effects
         emit Deposit(msg.sender, msg.value);
     }
 

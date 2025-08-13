@@ -7,13 +7,13 @@ import "../src/SimpleBank.sol";
 contract SimpleBankTest is Test {
     SimpleBank bank;
     address alice = address(0xA11CE);
-    address bob   = address(0xB0B);
+    address bob = address(0xB0B);
 
     function setUp() public {
         bank = new SimpleBank();
         // テスト用に残高を配る（EOAのETHを用意）
         vm.deal(alice, 1 ether);
-        vm.deal(bob,   1 ether);
+        vm.deal(bob, 1 ether);
     }
 
     /// 正常系: deposit → withdraw が動く
